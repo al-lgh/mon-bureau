@@ -241,6 +241,7 @@ for(const w of document.querySelectorAll('.win')){
   const mv=ev=>{w.style.left=Math.max(-w.offsetWidth+80,Math.min(innerWidth-80,ev.clientX-sx))+'px';w.style.top=Math.max(30,Math.min(innerHeight-80,ev.clientY-sy))+'px'};
   const up=()=>{tb.removeEventListener('pointermove',mv);tb.removeEventListener('pointerup',up)};tb.addEventListener('pointermove',mv);tb.addEventListener('pointerup',up)});
 }
+const fitWins=()=>{if(!wide())return;const R=innerWidth-334;for(const w of document.querySelectorAll('.win:not(#w-up)')){let l=w.offsetLeft,wd=w.offsetWidth;if(l+wd>R){wd=Math.max(420,R-l);if(l+wd>R)l=Math.max(8,R-wd);w.style.left=l+'px';w.style.width=wd+'px'}}};fitWins();
 let last=narrow()?'w-up':'w-notes';try{last=localStorage.getItem('mb-last')||last}catch(e){}
 if(narrow())focusW(last);else{['w-up','w-music','w-rem','w-notes'].forEach(focusW);if(last!=='w-up')focusW(last)}
 addEventListener('resize',()=>{if(narrow()){const top=[...document.querySelectorAll('.win:not(.hide)')].sort((a,b)=>b.style.zIndex-a.style.zIndex)[0];focusW(top?top.id:'w-notes')}});
